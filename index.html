@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio | sha4aga</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #0b0e14 0%, #1a1f2b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(30, 36, 48, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem 2.2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all 0.2s ease;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #f0f3fa;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 span {
+      background: #2d3748;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #b9c2d9;
+      letter-spacing: 0.2px;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 0.8rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #8b95b0;
+      cursor: pointer;
+      transition: 0.25s;
+      letter-spacing: 0.2px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tab-btn:hover {
+      color: #d6def0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn.active {
+      background: #3b4a62;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .tab-content {
+      display: block;
+      animation: fade 0.25s ease;
+    }
+    .tab-content.hidden {
+      display: none;
+    }
+    @keyframes fade {
+      0% { opacity: 0.5; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* общие стили */
+    .bio-block {
+      background: rgba(20, 26, 36, 0.6);
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      margin-bottom: 1.5rem;
+    }
+    .bio-block p {
+      color: #d3dcec;
+      line-height: 1.6;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .bio-block strong {
+      color: #eef3ff;
+      font-weight: 500;
+    }
+    .tag {
+      display: inline-block;
+      background: #2b3548;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #bcc9e0;
+      margin-right: 0.4rem;
+    }
+    .project-item {
+      background: rgba(12, 17, 26, 0.5);
+      border-radius: 1.2rem;
+      padding: 1rem 1.4rem;
+      margin-bottom: 0.9rem;
+      border-left: 3px solid #4e6a8f;
+    }
+    .project-item h3 {
+      color: #e8edf9;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+    .project-item p {
+      color: #a7b4ce;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #3f506c;
+      border: none;
+      padding: 0.75rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .btn:hover {
+      background: #556b8d;
+      transform: scale(1.01);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #52647f;
+      box-shadow: none;
+      color: #d3def5;
+    }
+    .btn-outline:hover {
+      background: #2a364b;
+      border-color: #7a8fb0;
+    }
+    .form-group {
+      margin: 1.2rem 0;
+    }
+    .form-group label {
+      display: block;
+      color: #b7c4dd;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      font-weight: 450;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.2rem;
+      border: 1px solid #2f3c52;
+      background: #111822;
+      color: #eef3fc;
+      font-size: 1rem;
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #6a84ab;
+      background: #0f1520;
+      box-shadow: 0 0 0 3px rgba(90, 120, 180, 0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+    .spam-hint {
+      color: #96a5c5;
+      font-size: 0.85rem;
+      background: #1f283b;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+    }
+    .tiktok-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1f2a3d;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      color: #d6e2ff;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid #3f5372;
+      transition: 0.2s;
+      margin-top: 0.5rem;
+    }
+    .tiktok-link:hover {
+      background: #2d3d59;
+      border-color: #6a87b0;
+      color: white;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #3a4b63, transparent);
+      margin: 1.8rem 0 1rem;
+    }
+    .success-message {
+      color: #b2e0b2;
+      background: #1e3322;
+      padding: 0.9rem 1.4rem;
+      border-radius: 1.2rem;
+      border-left: 4px solid #5cb85c;
+      margin-top: 1rem;
+      display: none;
+    }
+    .footer-meta {
+      color: #5f6f8b;
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>sha4aga <span>bio</span></h1>
+
+  <!-- вкладки -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab1">Связь со мной</button>
+    <button class="tab-btn" data-tab="tab2">Проекты</button>
+    <button class="tab-btn" data-tab="tab3">Тик Ток</button>
+  </div>
+
+  <!-- ========== ВКЛАДКА 1: СВЯЗЬ ========== -->
+  <div id="tab1" class="tab-content">
+    <div class="bio-block">
+      <p><strong>📱 Telegram:</strong> <span style="color:#b8cbff;">@Uzyev</span></p>
+      <div style="margin: 1.2rem 0 0.6rem;">
+        <span class="tag">ответ в течение недели</span>
+        <span class="tag">без спама</span>
+      </div>
+    </div>
+
+    <!-- Форма "Написать без Spam block" -->
+    <div style="background: #1a2232; border-radius: 1.8rem; padding: 1.6rem;">
+      <h3 style="color:#d3def5; font-weight: 500; font-size: 1.1rem; margin-bottom: 0.6rem;">✉️ Написать без Spam block</h3>
+      <p style="color:#98a9c9; font-size: 0.9rem; margin-bottom: 1.2rem;">Укажи свой юзернейм и вопрос — я отвечу в течение недели.</p>
+      
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="username">Твой юзернейм (Telegram или др.)</label>
+          <input type="text" id="username" placeholder="@username или имя" required>
+        </div>
+        <div class="form-group">
+          <label for="question">Вопрос / сообщение</label>
+          <textarea id="question" placeholder="Напиши, что тебя интересует..." required></textarea>
+        </div>
+        <div class="flex-row">
+          <button type="submit" class="btn" id="sendBtn">📤 Отправить</button>
+          <span class="spam-hint">⛔ спам-блок обойдён</span>
+        </div>
+      </form>
+      <div id="successMessage" class="success-message">✅ Спасибо! Я отвечу в течение недели. Всё отправлено на Gmail.</div>
+      <div style="margin-top: 0.8rem; color:#6b7d9e; font-size: 0.8rem; border-top: 1px solid #29354a; padding-top: 0.8rem;">
+        <span>📬 Все сообщения приходят на почту</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ВКЛАДКА 2: ПРОЕКТЫ ========== -->
+  <div id="tab2" class="tab-content hidden">
+    <div class="bio-block" style="margin-bottom: 1rem;">
+      <p><strong>👤 Telegram:</strong> <span style="color:#b8cbff;">@Uzyev</span> — связь по проектам</p>
+    </div>
+
+    <div class="project-item">
+      <h3>🔹 Co-owner UGC группы «Syops UGC»</h3>
+      <p>▸ более 400 000+ участников · модерация, контент, ивенты</p>
+    </div>
+    <div class="project-item">
+      <h3>🔹 Owner группы «HidWings Studio»</h3>
+      <p>▸ Creating HidWings game</p>
+    </div>
+    
+    <div style="background: #131c2b; border-radius: 1.5rem; padding: 1.2rem 1.6rem; margin-top: 1.2rem;">
+      <p style="color:#b7c8e6;">📌 Связаться по проектам:</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.5rem;">
+        <span class="tag">@Uzyev</span>
+        <span class="tag">tg: @Uzyev</span>
+        <span class="tag">ответ в течение 24ч</span>
+      </div>
+      <p style="color:#889bc0; font-size: 0.9rem; margin-top: 0.8rem;">Если спам-блок — используй форму во вкладке «Связь со мной»</p>
+    </div>
+  </div>
+
+  <!-- ========== ВКЛАДКА 3: ТИК ТОК ========== -->
+  <div id="tab3" class="tab-content hidden">
+    <div class="bio-block" style="display: flex; flex-direction: column; gap: 0.3rem;">
+      <p style="font-size: 1.2rem;"><strong>🎵 Тик Ток</strong></p>
+      <a href="https://www.tiktok.com/@sha4aga" target="_blank" class="tiktok-link">
+        <span style="font-size: 1.4rem;">🎬</span> @sha4aga
+        <span style="font-size: 0.8rem; background: #2a3850; padding: 0.2rem 0.8rem; border-radius: 30px;">кликабельно</span>
+      </a>
+      <p style="color:#8fa1c5; margin-top: 0.6rem; font-size: 0.9rem;">Переходи, подписывайся 🔥</p>
+      <div style="margin-top: 0.7rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">#sha4aga</span>
+        <span class="tag">контент</span>
+        <span class="tag">UGC</span>
+      </div>
+    </div>
+    <div style="background: #101724; border-radius: 1.5rem; padding: 1rem 1.5rem; margin-top: 0.3rem;">
+      <p style="color:#99aacf;">📲 Ник в TikTok: <strong style="color:#d6e2ff;">sha4aga</strong> (ссылка выше)</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="footer-meta">
+    sha4aga · bio · все вкладки активны
+  </div>
+</div>
+
+<script>
+  (function() {
+    // --- вкладки ---
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = {
+      tab1: document.getElementById('tab1'),
+      tab2: document.getElementById('tab2'),
+      tab3: document.getElementById('tab3')
+    };
+
+    function activateTab(tabId) {
+      Object.keys(contents).forEach(key => {
+        contents[key].classList.add('hidden');
+      });
+      if (contents[tabId]) {
+        contents[tabId].classList.remove('hidden');
+      }
+      tabs.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const tabId = this.dataset.tab;
+        if (tabId) activateTab(tabId);
+      });
+    });
+
+    // --- форма "Отправить" (без спам-блока) ---
+    const form = document.getElementById('contactForm');
+    const successDiv = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const question = document.getElementById('question').value.trim();
+
+      if (!username || !question) {
+        alert('Пожалуйста, заполни оба поля: юзернейм и вопрос.');
+        return;
+      }
+
+      const subject = encodeURIComponent('Новое сообщение от ' + username);
+      const body = encodeURIComponent(
+        'Юзернейм: ' + username + '\n' +
+        'Вопрос: ' + question + '\n\n' +
+        '— Отправлено через сайт sha4aga (без спам-блока)'
+      );
+
+      const mailtoLink = `mailto:v10677600@gmail.com?subject=${subject}&body=${body}`;
+      
+      successDiv.style.display = 'block';
+      window.open(mailtoLink, '_blank');
+
+      document.getElementById('username').value = '';
+      document.getElementById('question').value = '';
+
+      setTimeout(() => {
+        successDiv.style.display = 'none';
+      }, 8000);
+    });
+
+    activateTab('tab1');
+  })();
+</script>
+</body>
+</html>
